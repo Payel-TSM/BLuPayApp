@@ -1,0 +1,117 @@
+package com.account.service.entity;
+
+import jakarta.persistence.*;
+import java.sql.Date;
+import java.sql.Timestamp;
+import java.util.List;
+
+@Entity
+@Table(name = "accounts")
+public class Account {
+
+    @Id
+    @Column(name = "ACCOUNT_ID")
+    @GeneratedValue
+    private Long accountId;
+
+    @Column(name = "ACCOUNT_TYPE")
+    //@NotNull(message = "Account type cannot be null")
+    private String accountType;
+
+    @Column(name = "BALANCE")
+    //@NotNull(message = "Balance cannot be null")
+    private Double balance;
+
+    @Column(name = "STATUS")
+    private String status;
+
+    @Column(name = "OPEN_DATE")
+    private Date openDate;
+
+    @Column(name = "OPEN_TIME")
+    private Timestamp openTime;
+
+    @Column(name = "CUSTOMER_ID")
+    //@NotNull(message = "Customer ID cannot be null")
+    private Long customerId;
+    
+    public List<Long> getCardId() {
+		return cardId;
+	}
+
+	public void setCardId(List<Long> cardId) {
+		this.cardId = cardId;
+	}
+
+	public List<Long> getTransactionId() {
+		return transactionId;
+	}
+
+	public void setTransactionId(List<Long> transactionId) {
+		this.transactionId = transactionId;
+	}
+
+	@ElementCollection
+    private List<Long> cardId;
+
+    @ElementCollection
+    private List<Long> transactionId;
+
+	public Long getAccountId() {
+		return accountId;
+	}
+
+	public void setAccountId(Long accountId) {
+		this.accountId = accountId;
+	}
+
+	public String getAccountType() {
+		return accountType;
+	}
+
+	public void setAccountType(String accountType) {
+		this.accountType = accountType;
+	}
+
+	public Double getBalance() {
+		return balance;
+	}
+
+	public void setBalance(Double balance) {
+		this.balance = balance;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public Date getOpenDate() {
+		return openDate;
+	}
+
+	public void setOpenDate(Date openDate) {
+		this.openDate = openDate;
+	}
+
+	public Timestamp getOpenTime() {
+		return openTime;
+	}
+
+	public void setOpenTime(Timestamp openTime) {
+		this.openTime = openTime;
+	}
+
+	public Long getCustomerId() {
+		return customerId;
+	}
+
+	public void setCustomerId(Long customerId) {
+		this.customerId = customerId;
+	}
+    
+    
+}

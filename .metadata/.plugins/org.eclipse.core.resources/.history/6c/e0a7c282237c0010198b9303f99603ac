@@ -1,0 +1,14 @@
+spring.application.name=api-gateway
+
+server.port=8079
+
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+
+# Auto-discovery of services
+spring.cloud.gateway.discovery.locator.enabled=true
+spring.cloud.gateway.discovery.locator.lower-case-service-id=true
+
+# Define manual route for customer-service (optional, better control)
+spring.cloud.gateway.routes[0].id=customer-service
+spring.cloud.gateway.routes[0].uri=lb://customer-service
+spring.cloud.gateway.routes[0].predicates[0]=Path=/customers/**

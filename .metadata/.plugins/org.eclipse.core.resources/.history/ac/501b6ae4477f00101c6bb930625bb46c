@@ -1,0 +1,91 @@
+package com.loan.service.entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import java.sql.Date;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "LOAN_PAYMENT")
+public class LoanPayment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "PAYMENT_ID")
+    private Long paymentId;
+
+    @NotNull(message = "Loan ID cannot be null")
+    @Column(name = "LOAN_ID")
+    @JoinColumn(name = "LOAN_ID")
+    private Loan loanId; 
+
+    @NotNull(message = "Payment date cannot be null")
+    @PastOrPresent(message = "Payment date cannot be in the future")
+    @Column(name = "PAYMENT_DATE")
+    private Date paymentDate;
+
+    @NotNull(message = "Amount cannot be null")
+    @Positive(message = "Amount must be greater than 0")
+    @Column(name = "AMOUNT")
+    private Double amount;
+
+    @NotBlank(message = "Mode of payment cannot be blank")
+    @Column(name = "MODE_OF_PAYMENT")
+    private String modeOfPayment;
+
+    @NotBlank(message = "UpdatedBy cannot be blank")
+    @Column(name = "UPDATED_BY")
+    private String updatedBy;
+
+    @Column(name = "UPDATED_AT")
+    private LocalDateTime updatedAt = LocalDateTime.now();
+
+    public Long getPaymentId() {
+        return paymentId;
+    }
+    public void setPaymentId(Long paymentId) {
+        this.paymentId = paymentId;
+    }
+
+    public Loan getLoanId() {
+        return loanId;
+    }
+    public void setLoanId(Loan loanId) {
+        this.loanId = loanId;
+    }
+
+    public Date getPaymentDate() {
+        return paymentDate;
+    }
+    public void setPaymentDate(Date paymentDate) {
+        this.paymentDate = paymentDate;
+    }
+
+    public Double getAmount() {
+        return amount;
+    }
+    public void setAmount(Double amount) {
+        this.amount = amount;
+    }
+
+    public String getModeOfPayment() {
+        return modeOfPayment;
+    }
+    public void setModeOfPayment(String modeOfPayment) {
+        this.modeOfPayment = modeOfPayment;
+    }
+
+    public String getUpdatedBy() {
+        return updatedBy;
+    }
+    public void setUpdatedBy(String updatedBy) {
+        this.updatedBy = updatedBy;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Move element &apos;Account.java&apos; to &apos;account-service/src/main/java/com.account.service.entity&apos;&#x0D;&#x0A;- Original project: &apos;account-service&apos;&#x0D;&#x0A;- Destination element: &apos;account-service/src/main/java/com.account.service.entity&apos;&#x0D;&#x0A;- Original element: &apos;com.account.service.Account.java&apos;&#x0D;&#x0A;- Update references to refactored element" description="Move compilation unit" destination="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.account.service.entity" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.account.service{Account.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.move" patterns="*" policy="org.eclipse.jdt.ui.moveResources" qualified="false" references="true" stamp="1752135614507" units="1" version="1.0"/>
+</session>

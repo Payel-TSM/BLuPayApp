@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>config-repo_main</name>
+	<comment></comment>
+	<projects>
+	</projects>
+	<buildSpec>
+	</buildSpec>
+	<natures>
+	</natures>
+	<linkedResources>
+		<link>
+			<name>config-repo</name>
+			<type>2</type>
+			<location>D:/Stack Mentallist/Microservices/config-repo</location>
+		</link>
+	</linkedResources>
+</projectDescription>

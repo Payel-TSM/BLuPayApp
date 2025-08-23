@@ -1,0 +1,121 @@
+package com.api.gateway.account;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cloud.gateway.filter.GatewayFilterChain;
+import org.springframework.cloud.gateway.filter.GlobalFilter;
+import org.springframework.core.io.buffer.DataBufferUtils;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.server.reactive.ServerHttpRequest;
+import org.springframework.stereotype.Component;
+import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.server.ServerWebExchange;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+
+@Component
+public class AccountValidationFilter implements GlobalFilter {
+
+    @Autowired
+    private WebClient.Builder webClientBuilder; // For REST calls
+
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    @Override
+    public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+        ServerHttpRequest request = exchange.getRequest();
+
+        // Only intercept POST /api/account/add or PUT /api/account/update
+        String path = request.getPath().toString();
+        if (path.contains("/api/account/add") || path.contains("/api/account/update")) {
+
+            return extractBody(request)
+                    .flatMap(body -> {
+                        try {
+                            JsonNode account = mapper.readTree(body);
+                            Long customerId = account.get("customer").get("customerId").asLong();
+
+                            // Validate customer exists via customer-service
+                            return webClientBuilder.build()
+                                    .get()
+                                    .uri("http://customer-service/api/customer/" + customerId)
+                                    .retrieve()
+                                    .onStatus(HttpStatusCode::is4xxClientError, clientResponse -> {
+                                        return Mono.error(new RuntimeException("Customer not found"));
+                                    })
+                                    .toBodilessEntity()
+                                    .flatMap(resp -> validateCardsAndTxns(account, chain, exchange));
+
+                        } catch (Exception e) {
+                            return Mono.error(new RuntimeException("Invalid JSON body: " + e.getMessage()));
+                        }
+                    });
+        }
+
+        return chain.filter(exchange);
+    }
+
+    private Mono<Void> validateCardsAndTxns(JsonNode account,
+                                            GatewayFilterChain chain,
+                                            ServerWebExchange exchange) {
+
+        List<Long> cardIds = new ArrayList<>();
+        List<Long> txnIds = new ArrayList<>();
+
+        if (account.has("cards")) {
+            account.get("cards").forEach(card -> {
+                if (card.has("cardId")) {
+                    cardIds.add(card.get("cardId").asLong());
+                }
+            });
+        }
+
+        if (account.has("transactions")) {
+            account.get("transactions").forEach(txn -> {
+                if (txn.has("transactionId")) {
+                    txnIds.add(txn.get("transactionId").asLong());
+                }
+            });
+        }
+
+        Mono<Void> cardValidation = Flux.fromIterable(cardIds)
+                .flatMap(id -> webClientBuilder.build()
+                        .get()
+                        .uri("http://card-service/api/card/" + id)
+                        .retrieve()
+                        .onStatus(HttpStatusCode::is4xxClientError,
+                                   r -> Mono.error(new RuntimeException("Invalid Card ID: " + id)))
+                        .toBodilessEntity()
+                )
+                .then();
+
+        Mono<Void> txnValidation = Flux.fromIterable(txnIds)
+                .flatMap(id -> webClientBuilder.build()
+                        .get()
+                        .uri("http://transaction-service/api/transaction/" + id)
+                        .retrieve()
+                        .onStatus(HttpStatusCode::is4xxClientError,
+                                r -> Mono.error(new RuntimeException("Invalid Transaction ID: " + id)))
+                        .toBodilessEntity()
+                )
+                .then();
+
+        return Mono.when(cardValidation, txnValidation)
+                .then(chain.filter(exchange));
+    }
+
+    private Mono<String> extractBody(ServerHttpRequest request) {
+        return DataBufferUtils.join(request.getBody())
+                .map(dataBuffer -> {
+                    byte[] bytes = new byte[dataBuffer.readableByteCount()];
+                    dataBuffer.read(bytes);
+                    DataBufferUtils.release(dataBuffer);
+                    return new String(bytes, StandardCharsets.UTF_8);
+                });
+    }
+}

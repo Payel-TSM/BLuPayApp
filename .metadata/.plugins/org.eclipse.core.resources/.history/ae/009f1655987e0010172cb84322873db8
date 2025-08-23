@@ -1,0 +1,13 @@
+package com.loanservice.service;
+
+import com.loanservice.entity.LoanPayment;
+import java.util.List;
+import java.util.Optional;
+
+public interface LoanPaymentService {
+    LoanPayment createPayment(LoanPayment payment);
+    Optional<LoanPayment> getPaymentById(Long paymentId);
+    List<LoanPayment> getPaymentsByLoanId(Long loanId);
+    LoanPayment updatePayment(Long paymentId, LoanPayment paymentDetails);
+    void deletePayment(Long paymentId);
+}

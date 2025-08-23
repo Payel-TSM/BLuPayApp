@@ -1,0 +1,15 @@
+package com.servicereq.service;
+
+import com.servicerequestservice.entity.ServiceRequest;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface ServiceRequestService {
+    ServiceRequest createServiceRequest(ServiceRequest request);
+    Optional<ServiceRequest> getServiceRequestById(Long requestId);
+    List<ServiceRequest> getAllServiceRequests();
+    List<ServiceRequest> getServiceRequestsByCustomerId(Long customerId);
+    ServiceRequest updateServiceRequest(Long requestId, ServiceRequest requestDetails);
+    void deleteServiceRequest(Long requestId);
+}
