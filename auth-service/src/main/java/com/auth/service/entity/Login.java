@@ -8,30 +8,50 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Login {
 	
-	 	@Id
-	    @GeneratedValue(strategy = GenerationType.IDENTITY)
-	    private Long userId;
+	@Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long userId;
 
-	    @Column(nullable = false, unique = true)
-	    private String username;
+    @NotBlank(message = "Username is required")
+    @Size(min = 4, max = 50, message = "Username must be between 4 and 50 characters")
+    @Column(nullable = false, unique = true)
+    private String username;
 
-	    @Column(nullable = false)
-	    private String password;
+    @NotBlank(message = "Password is required")
+    @Size(min = 6, max = 100, message = "Password must be between 6 and 100 characters")
+    @Column(nullable = false)
+    private String password;
 
-	    private String role;
-	    
-	    private Timestamp lastLogin;
+    @NotBlank(message = "Role is required")
+    @Pattern(regexp = "^(ADMIN|CUSTOMER|EMPLOYEE)$", message = "Role must be ADMIN, CUSTOMER or EMPLOYEE")
+    private String role;
 
-	    @Column(columnDefinition = "TEXT")
-	    private String sessionToken;
-	    
-	    private Long customerId;
+    private Timestamp lastLogin;
 
-	    private Long employeeId;
+    @Column(columnDefinition = "TEXT")
+    private String sessionToken;
+
+    @Positive(message = "Customer ID must be a positive number")
+    private Long customerId;
+
+    @Positive(message = "Employee ID must be a positive number")
+    private Long employeeId;
+    
+    @Positive(message = "Admin ID must be postive")
+    private Long adminId;
+
+		public Long getAdminId() {
+		return adminId;
+	}
+
+	public void setAdminId(Long adminId) {
+		this.adminId = adminId;
+	}
 
 		public Long getUserId() {
 			return userId;

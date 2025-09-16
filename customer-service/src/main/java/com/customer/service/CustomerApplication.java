@@ -2,8 +2,10 @@ package com.customer.service;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
+@EnableFeignClients(basePackages = "com.customer.service.feign")
 public class CustomerApplication {
 
 	public static void main(String[] args) {

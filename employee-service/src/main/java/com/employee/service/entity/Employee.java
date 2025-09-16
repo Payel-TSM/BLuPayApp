@@ -1,43 +1,53 @@
 package com.employee.service.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.Pattern;
-
+import jakarta.validation.constraints.*;
 import java.sql.Date;
 
 @Entity
 @Table(name = "EMPLOYEE")
 public class Employee {
 
-    @Id
-    @Column(name = "EMPLOYEE_ID")
-    //@NotNull(message = "Employee ID cannot be null")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long employeeId;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "EMPLOYEE_ID")
+	private Long employeeId;
 
-    @Column(name = "EMPLOYEE_NAME", nullable = false)
-    private String employeeName;
+	@Column(name = "EMPLOYEE_NAME", nullable = false)
+	@NotBlank(message = "Employee name is required")
+	@Size(min = 2, max = 50, message = "Employee name must be between 2 and 50 characters")
+	private String employeeName;
 
-    @Column(name = "DESIGNATION", nullable = false)
-    private String designation;
+	@Column(name = "DESIGNATION", nullable = false)
+	@NotBlank(message = "Designation is required")
+	@Size(min = 2, max = 50, message = "Designation must be between 2 and 50 characters")
+	private String designation;
 
-    @Column(name = "EMAIL")
-    @Email(message = "Invalid email format")
-    private String email;
+	@Column(name = "EMAIL", unique = true, nullable = false)
+	@NotBlank(message = "Email is required")
+	@Email(message = "Invalid email format")
+	private String email;
 
-    @Column(name = "PHONE")
-    @Pattern(regexp = "\\d{10}", message = "Must be a 10-digit number")
-    private String phone;
+	@Column(name = "PHONE", unique = true, nullable = false)
+	@NotBlank(message = "Phone number is required")
+	@Pattern(regexp = "^[6-9]\\d{9}$", message = "Phone number must be a valid 10-digit Indian mobile number")
+	private String phone;
 
-    @Column(name = "HIRE_DATE")
-    private Date hireDate;
+	@Column(name = "HIRE_DATE", nullable = false)
+	@NotNull(message = "Hire date is required")
+	@PastOrPresent(message = "Hire date cannot be in the future")
+	private Date hireDate;
 
-    @Column(name = "SALARY")
-    private Double salary;
+	@Column(name = "SALARY", nullable = false)
+	@NotNull(message = "Salary is required")
+	@DecimalMin(value = "0.0", inclusive = false, message = "Salary must be greater than 0")
+	private Double salary;
 
-    @Column(name = "BRANCH_ID")  
-    private Long branchId;
+	@Column(name = "BRANCH_ID", nullable = false)
+	@NotNull(message = "Branch ID is required")
+	@Positive(message = "Branch ID must be a positive number")
+	private Long branchId;
+
 
     
     public Employee() {}

@@ -10,4 +10,6 @@ public interface LoginService {
     Login updateLogin(Long id, Login login);
     void deleteLogin(Long id);
     Login findByUsername(String username);
+    
+    public void validateAuthDependencies(Login login);
 }

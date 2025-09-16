@@ -9,4 +9,6 @@ public interface AccountService {
     void deleteAccount(Long id);
     Account getAccountById(Long id);
     List<Account> getAllAccounts();
+    
+    public void validateAccountDependencies(Account account);
 }

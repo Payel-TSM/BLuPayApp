@@ -44,4 +44,12 @@ public class AccountController {
         List<Account> accounts = accountService.getAllAccounts();
         return ResponseEntity.ok(accounts);
     }
+    
+    
+    @PostMapping("/validate")
+    public ResponseEntity<String> validateAccount(@RequestBody Account account) {
+        accountService.validateAccountDependencies(account);
+        return ResponseEntity.ok("All validations passed successfully!");
+    }
+
 }

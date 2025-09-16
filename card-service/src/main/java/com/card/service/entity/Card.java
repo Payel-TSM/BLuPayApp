@@ -1,8 +1,7 @@
 package com.card.service.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 
 import java.sql.Date;
 
@@ -10,32 +9,49 @@ import java.sql.Date;
 @Table(name = "card")
 public class Card {
 
-    @Id
-    @Column(name = "CARD_ID")
-    //@NotNull(message = "Card ID cannot be null")
-    //@Positive(message = "Card ID must be positive")
+	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "CARD_ID")
     private Long cardId;
+	
+	@NotNull(message = "Card Number cannot be null")
+	private Long cardNumber;
 
-    @Column(name = "CARD_TYPE")
+    @Column(name = "CARD_TYPE", nullable = false)
     @NotBlank(message = "Card type is required")
+    @Pattern(
+        regexp = "DEBIT|CREDIT|PREPAID", 
+        message = "Card type must be DEBIT, CREDIT, or PREPAID"
+    )
     private String cardType;
 
-    @Column(name = "ISSUE_DATE")
+    @Column(name = "ISSUE_DATE", nullable = false)
+    @NotNull(message = "Issue date is required")
+    @PastOrPresent(message = "Issue date cannot be in the future")
     private Date issueDate;
 
-    @Column(name = "EXPIRY_DATE")
+    @Column(name = "EXPIRY_DATE", nullable = false)
+    @NotNull(message = "Expiry date is required")
+    @Future(message = "Expiry date must be in the future")
     private Date expiryDate;
 
-    @Column(name = "CVV")
+    @Column(name = "CVV", nullable = false, length = 3)
     @NotNull(message = "CVV cannot be null")
+    @Min(value = 100, message = "CVV must be a 3-digit number")
+    @Max(value = 999, message = "CVV must be a 3-digit number")
     private Long cvv;
 
-    @Column(name = "STATUS")
+    @Column(name = "STATUS", nullable = false)
+    @NotBlank(message = "Status is required")
+    @Pattern(
+        regexp = "ACTIVE|BLOCKED|EXPIRED", 
+        message = "Status must be ACTIVE, BLOCKED, or EXPIRED"
+    )
     private String status;
 
-    @Column(name = "ACCOUNT_ID") 
+    @Column(name = "ACCOUNT_ID", nullable = false)
     @NotNull(message = "Account ID is required")
+    @Positive(message = "Account ID must be a positive number")
     private Long accountId;
 
 	public Long getCardId() {

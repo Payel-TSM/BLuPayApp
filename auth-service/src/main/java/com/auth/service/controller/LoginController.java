@@ -1,8 +1,11 @@
 package com.auth.service.controller;
 
+
+
 import com.auth.service.entity.Login;
 import com.auth.service.service.LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -43,5 +46,11 @@ public class LoginController {
     @GetMapping("uname/{username}")
     public Login getByUsername(@PathVariable String username) {
         return loginService.findByUsername(username);
+    }
+    
+    @PostMapping("/validate")
+    public ResponseEntity<String> validateAuth(@RequestBody Login login) {
+        loginService.validateAuthDependencies(login);
+        return ResponseEntity.ok("All validations passed successfully!");
     }
 }

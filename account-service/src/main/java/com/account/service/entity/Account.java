@@ -1,6 +1,8 @@
 package com.account.service.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+
 import java.sql.Date;
 import java.sql.Timestamp;
 
@@ -8,27 +10,37 @@ import java.sql.Timestamp;
 @Table(name = "account")
 public class Account {
 
-    @Id
+	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ACCOUNT_ID")
     private Long accountId;
 
-    @Column(name = "ACCOUNT_TYPE")
+    @NotBlank(message = "Account type cannot be blank")
+    @Column(name = "ACCOUNT_TYPE", nullable = false)
     private String accountType;
 
-    @Column(name = "BALANCE")
+    @NotNull(message = "Balance is required")
+    @PositiveOrZero(message = "Balance must be zero or positive")
+    @Column(name = "BALANCE", nullable = false)
     private Double balance;
 
-    @Column(name = "STATUS")
+    @NotBlank(message = "Status cannot be blank")
+    @Pattern(regexp = "ACTIVE|INACTIVE|CLOSED", message = "Status must be ACTIVE, INACTIVE or CLOSED")
+    @Column(name = "STATUS", nullable = false)
     private String status;
 
-    @Column(name = "OPEN_DATE")
+    @NotNull(message = "Open date is required")
+    @PastOrPresent(message = "Open date cannot be in the future")
+    @Column(name = "OPEN_DATE", nullable = false)
     private Date openDate;
 
-    @Column(name = "OPEN_TIME")
+    @NotNull(message = "Open time is required")
+    @Column(name = "OPEN_TIME", nullable = false)
     private Timestamp openTime;
 
-    @Column(name = "CUSTOMER_ID")
+    @NotNull(message = "Customer ID is required")
+    @Positive(message = "Customer ID must be positive")
+    @Column(name = "CUSTOMER_ID", nullable = false)
     private Long customerId;
 
     @Column(name = "CARD_IDS")
